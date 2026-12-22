@@ -6,8 +6,8 @@ export function coinbase(p: Pair, data: unknown) {
     requireMatch(r.base_currency_id === p.base && r.quote_currency_id === p.quote &&
       r.product_type === 'SPOT' && !r.trading_disabled && !r.is_disabled && !r.cancel_only);
     return rules(p, r.product_id, {
-      tick: r.price_increment, step: r.base_increment, min: r.base_min_size,
-      max: r.base_max_size, notional: r.quote_min_size
+      tick: r.price_increment, step: r.base_increment, min: amount(r.base_min_size, 'base_min_size', true).toFixed(),
+      max: amount(r.base_max_size, 'base_max_size').toFixed(), notional: amount(r.quote_min_size, 'quote_min_size', true).toFixed()
     });
   }
   const r = match(records(data), r => r.base_currency === p.base && r.quote_currency === p.quote &&

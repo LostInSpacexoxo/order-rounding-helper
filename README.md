@@ -6,7 +6,7 @@ npm install github:LostInSpacexoxo/order-rounding-helper
 
 Preview a spot or linear perpetual order against the exchange’s public instrument rules. The Node.js 20+ library and CLI return decimal strings, rounding dust and validation results. They accept no API keys, place no orders and collect no telemetry.
 
-To build and test from source:
+Build and test from source with the following commands.
 
 ```sh
 git clone https://github.com/LostInSpacexoxo/order-rounding-helper.git
@@ -90,9 +90,9 @@ for (const result of venues) console.log(result.exchange, result.rules ?? result
 
 - **Lookup.** Pass a case-insensitive `BASE/QUOTE`, market and exchange. Single lookups throw on unsupported pairs, unusable metadata or request failures. Batch lookups keep each venue’s result. Pass `fixture: true` for the bundled examples. Live and fixture cache entries are separate. Omit `cache` for a fresh read on every call.
 - **Units.** `qtyStep`, `minQty`, `maxQty` and `roundQuantity` use base units on spot and contract counts on perps. `baseQty = contracts × contractSize`. Coinbase Global uses the resulting base amount in its linear order API. Spot previews return `contracts: null`. A null bound means that the adapter has no applicable value for that field.
-- **Rounding.** Conservative floors buy prices and ceils sell prices. Aggressive reverses those directions. Explicit `floor`, `ceil` and `nearest` work for either side. Quantity defaults to `floor`; `ceil` and `nearest` can exceed a budget. Nearest rounds half steps away from zero. Quote conversion uses the rounded price.
-- **Deltas.** `priceDelta` and `notionalDelta` are rounded minus requested. For a base or contract request, requested notional uses the original price. `qtyDust` is requested minus rounded base quantity; a negative value means the preview increased the size. For quote budgets the base dust is displayed to 48 significant digits. Prices, sizes and notionals retain exact decimal values. Supply decimal strings with at most 48 integer and 48 fractional digits.
-- **Market previews.** Omit price for a quantity-only preview. Unknown amounts and deltas are null. A quote budget or a known minimum notional needs a price; the preview returns `PRICE_REQUIRED` until one is supplied. Notional is an estimate before fees and slippage.
+- **Rounding.** Conservative floors buy prices and ceils sell prices. Aggressive reverses those directions. Explicit `floor`, `ceil` and `nearest` work for either side. Quantity defaults to `floor`. Both `ceil` and `nearest` can exceed a budget. Nearest rounds half steps away from zero. Quote conversion uses the rounded price.
+- **Deltas.** `priceDelta` and `notionalDelta` are rounded minus requested. For a base or contract request, requested notional uses the original price. `qtyDust` is requested minus rounded base quantity. A negative value means the preview increased the size. For quote budgets the base dust is displayed to 48 significant digits. Prices, sizes and notionals retain exact decimal values. Supply decimal strings with at most 48 integer and 48 fractional digits.
+- **Market previews.** Omit price for a quantity-only preview. Unknown amounts and deltas are null. A quote budget or a known minimum notional needs a price. The preview returns `PRICE_REQUIRED` until one is supplied. Notional is an estimate before fees and slippage.
 - **Validation scope.** `valid` covers the normalized grid and quantity/notional bounds. The exchange can also enforce order-type-specific limits, price bands, balances, margin or trading restrictions. Malformed input, conflicting size fields and spot contract counts throw. Economic violations are returned in `violations` with a code and message.
 
 ## Markets and SDKs

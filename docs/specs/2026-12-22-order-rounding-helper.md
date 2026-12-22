@@ -6,8 +6,8 @@ Expose read-only public spot and linear perpetual instrument metadata and determ
 
 ## Decisions
 
-- Map exchange-native product records to exact decimal strings. Quantity step and bounds use the native order unit (base on spot, contracts on perp). Contract size converts that unit to base. Preserve unavailable optional bounds as null. Reject incomplete, ambiguous or unsupported matches.
-- Use decimal.js for arithmetic. Apply price policy before budget conversion. Support price-less market previews and report checks requiring a price. Keep all networking behind public SDK metadata methods. Offer an opt-in memory cache and offline fixtures.
+- Map exchange-native product records to exact decimal strings. Quantity step and bounds use base on spot and contract counts on perp. Convert Coinbase Global’s base-denominated limits to contract counts. Contract size converts that unit to base. Preserve unavailable optional bounds as null. Reject incomplete, ambiguous or unsupported matches.
+- Preserve numeric JSON tokens during SDK response decoding and use decimal.js for arithmetic. Apply price policy before budget conversion. Support price-less market previews and report checks requiring a price. For quote budgets, display base dust to 48 significant digits. Keep all networking behind public SDK metadata methods. Offer an opt-in memory cache and offline fixtures.
 - Isolate failures by venue. Publish only compiled ESM and declarations, the README, license and package manifest.
 
 ## Acceptance criteria

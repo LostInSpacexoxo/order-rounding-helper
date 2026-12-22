@@ -98,3 +98,19 @@ test('numeric wire fields retain every digit', async t => {
   const r = await fetchInstrumentRules({ exchange: 'kucoin', market: 'perp', symbol: 'BTC/USDT' });
   assert.deepEqual([r.priceTick, r.contractSize, r.maxQty], ['0.123456789012345678901', '0.00000001', '9007199254740993']);
 });
+
+test('missing mandatory bounds fail and mixed-case native tickers keep their spelling', async () => {
+  const kucoin = fixtures.kucoin.spot;
+  const hyper = fixtures.hyperliquid.perp;
+  try {
+    fixtures.kucoin.spot = { ...kucoin, minFunds: undefined };
+    await assert.rejects(fetchInstrumentRules({ exchange: 'kucoin', symbol: 'BTC/USDT', market: 'spot', fixture: true }), /minFunds/);
+    fixtures.hyperliquid.perp = { universe: [{ name: 'kPEPE', szDecimals: 0 }] };
+    const r = await fetchInstrumentRules({ exchange: 'hyperliquid', symbol: 'kpepe/usdc', market: 'perp', fixture: true });
+    assert.equal(r.instrument, 'kPEPE');
+    assert.equal(r.symbol, 'KPEPE/USDC');
+  } finally {
+    fixtures.kucoin.spot = kucoin;
+    fixtures.hyperliquid.perp = hyper;
+  }
+});

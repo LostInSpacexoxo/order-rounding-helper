@@ -12,7 +12,7 @@ export function kraken(p: Pair, data: unknown) {
     const step = new D(increment(r.lot_decimals, 'lot_decimals')).times(amount(r.lot_multiplier, 'lot_multiplier'));
     return rules(p, r.altname, {
       tick: r.tick_size ?? increment(r.pair_decimals, 'pair_decimals'), step: step.toFixed(),
-      min: r.ordermin, notional: r.costmin
+      min: amount(r.ordermin, 'ordermin').toFixed(), notional: r.costmin
     });
   }
   const r = match(records(data), r => r.type === 'flexible_futures' && r.tradeable === true &&
