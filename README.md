@@ -1,6 +1,14 @@
 # order-rounding-helper
 
 ```sh
+npm install order-rounding-helper
+# or run directly without installing
+npx order-rounding-helper rules BTC/USDT --market spot --exchanges gate,kucoin --format table --fixture
+```
+
+Or install directly from GitHub:
+
+```sh
 npm install github:LostInSpacexoxo/order-rounding-helper
 ```
 
